@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "author": "proyecto emb",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-c3-devkitm-1",
+      "id": "esp",
+      "top": -29.1,
+      "left": 437.82,
+      "attrs": { "env": "micropython-20260406-v1.28.0" }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot1",
+      "top": 245.2,
+      "left": 4,
+      "rotate": 270,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot2",
+      "top": 245.2,
+      "left": 244,
+      "rotate": 270,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot3",
+      "top": 245.2,
+      "left": 119.2,
+      "rotate": 270,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": 422.4,
+      "left": 76.8,
+      "attrs": { "text": "Slider 1" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": 422.4,
+      "left": 192,
+      "attrs": { "text": "Slider 2" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": 422.4,
+      "left": 316.8,
+      "attrs": { "text": "Slider 3" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -196.8,
+      "left": 719.45,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -272.4,
+      "left": 752.6,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -272.4,
+      "left": 723.8,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": -272.4,
+      "left": 781.4,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": -272.4,
+      "left": 810.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -196.8,
+      "left": 748.25,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -196.8,
+      "left": 777.05,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": -196.8,
+      "left": 805.85,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text4",
+      "top": -268.8,
+      "left": 537.6,
+      "attrs": {
+        "text": "Verde: Destino y neutro\nAzul: Movimiento\nAmarillo: Mantenimiento\nRojo: Error"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -247.2,
+      "left": 952.2,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -188.39,
+      "left": 1094.83,
+      "attrs": { "size": "17" }
+    },
+    { "type": "wokwi-a4988", "id": "drv1", "top": 43.2, "left": 1089.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "r1:1", "led2:A", "green", [ "h0" ] ],
+    [ "r2:1", "led1:A", "green", [ "h0" ] ],
+    [ "r3:1", "led3:A", "green", [ "h0" ] ],
+    [ "r4:1", "led4:A", "green", [ "h0" ] ],
+    [ "led2:C", "esp:GND.10", "black", [ "v0" ] ],
+    [ "led1:C", "esp:GND.10", "black", [ "v0" ] ],
+    [ "led3:C", "esp:GND.10", "black", [ "v0" ] ],
+    [ "led4:C", "esp:GND.10", "black", [ "v0" ] ],
+    [ "r1:2", "esp:4", "green", [ "h0", "v238.8" ] ],
+    [ "r2:2", "esp:5", "green", [ "h0", "v238.8" ] ],
+    [ "r3:2", "esp:6", "green", [ "v229.2" ] ],
+    [ "r4:2", "esp:7", "green", [ "h0", "v219.6" ] ],
+    [ "bz1:1", "esp:GND.10", "black", [ "v0" ] ],
+    [ "bz1:2", "esp:8", "red", [ "v0" ] ],
+    [ "drv1:1B", "stepper1:A-", "green", [ "h0" ] ],
+    [ "drv1:1A", "stepper1:A+", "green", [ "h0" ] ],
+    [ "drv1:2A", "stepper1:B+", "green", [ "h0" ] ],
+    [ "drv1:2B", "stepper1:B-", "green", [ "h0" ] ],
+    [ "drv1:RESET", "drv1:SLEEP", "#8f4814", [ "h-19.2", "v9.6" ] ],
+    [ "drv1:GND.1", "esp:GND.6", "black", [ "v0.08", "h19.35", "v9.6", "h-508.8" ] ],
+    [ "esp:9", "drv1:STEP", "#8f4814", [ "h536.32", "v76.8" ] ],
+    [ "drv1:DIR", "esp:10", "#8f4814", [ "h-28.8", "v28.8", "h-643.2", "v-57.6" ] ],
+    [ "pot1:GND", "esp:GND.5", "black", [ "v0" ] ],
+    [ "pot3:GND", "esp:GND.5", "black", [ "v0" ] ],
+    [ "pot2:GND", "esp:GND.5", "black", [ "v0" ] ],
+    [ "pot1:SIG", "esp:0", "green", [ "v9.6", "h-68", "v-336" ] ],
+    [ "pot3:SIG", "esp:1", "green", [ "v9.6", "h-68", "v-336" ] ],
+    [ "pot2:SIG", "esp:3", "green", [ "v9.6", "h-68", "v-384" ] ],
+    [ "pot1:VCC", "esp:3V3.2", "red", [ "v0", "h-38.4", "v-384" ] ],
+    [ "pot3:VCC", "esp:3V3.2", "red", [ "v0", "h-57.6", "v-393.6" ] ],
+    [ "pot2:VCC", "esp:3V3.2", "red", [ "v0", "h-57.6", "v-393.6" ] ]
+  ],
+  "dependencies": {}
+}
