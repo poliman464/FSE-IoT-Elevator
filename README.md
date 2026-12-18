@@ -22,6 +22,7 @@ and then code the rest of the project's functionality.
   Sliders represent the elevator's limit switches (we should have used common switches, I know...). It's always checking where it is. 
   Then, when a floor is requested from the dashboard it checks whether it's at the same floor or not, if so it does nothing, if not
   it starts moving the motor verifying every 10 steps if it has reached the floor or if an error or maintenance order is requested.
+  It also uses a FIFO queue to manage multiple floor requests. 
 
 ### Errors and reports
 
