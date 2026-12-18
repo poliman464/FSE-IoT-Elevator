@@ -1,6 +1,14 @@
 # FSE-IoT-elevator
 Simulated elevator using an ESP32-C3 that communicates via MQTT with an Adafruit IO dashboard
 
+<img width="886" height="530" alt="image" src="https://github.com/user-attachments/assets/13d5f0af-e281-46d3-ace8-25b2bc995078" />
+
+<sub><i>Circuit diagram on Wokwi</i></sub>
+
+<img width="1415" height="407" alt="image" src="https://github.com/user-attachments/assets/93f9bee7-2637-4057-9c89-db7968356a3b" />
+
+<sub><i>Adafruit IO's dashboard</i></sub>
+
 ### Important note before reading
 
   This was a final project for a college subject. The general idea was to create a hardware-based system programmed with MicroPython
@@ -33,3 +41,5 @@ and then code the rest of the project's functionality.
 
   First of all, make sure there's a single slider on before requesting any floor (I recommend doing it while it connects to WiFi). Then request a floor from the 
   dashboard and manually turn off and on the sliders to simulate the movement. If you want to trigger any error you now know how to do so.
+
+  Here's the link to the [Wokwi simulation](https://wokwi.com/projects/482070779978656769), have fun!
